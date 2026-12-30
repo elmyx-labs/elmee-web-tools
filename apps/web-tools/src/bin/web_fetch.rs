@@ -1,9 +1,9 @@
-use elmyx_web_tools::build_fetch_engine;
+use elmee_web_tools::build_fetch_engine;
+use elmee_web_tools_core::build_fetch_client;
+use elmee_web_tools_core::fetch::format_doc;
+use elmee_web_tools_core::types::{FetchFormat, FetchOptions};
 use std::process::ExitCode;
 use std::time::Duration;
-use web_tools_core::build_fetch_client;
-use web_tools_core::fetch::format_doc;
-use web_tools_core::types::{FetchFormat, FetchOptions};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 

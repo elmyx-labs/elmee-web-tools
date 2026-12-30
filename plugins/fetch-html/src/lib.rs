@@ -1,5 +1,8 @@
 //! Forgiving HTML-to-Markdown converter plugin (`encoding_rs` + `scraper` + `htmd`).
 
+use elmee_web_tools_core::markdown::{normalize_markdown, sanitize_inline_data_uris};
+use elmee_web_tools_core::traits::{HtmlConverter, ParsedHtml};
+use elmee_web_tools_core::{collapse_ws, jstr};
 use encoding_rs::Encoding;
 use htmd::HtmlToMarkdownBuilder;
 use htmd::element_handler::{Element, HandlerResult, Handlers};
@@ -10,9 +13,6 @@ use scraper::{ElementRef, Html, Node, Selector};
 use serde_json::Value;
 use std::sync::OnceLock;
 use url::Url;
-use web_tools_core::markdown::{normalize_markdown, sanitize_inline_data_uris};
-use web_tools_core::traits::{HtmlConverter, ParsedHtml};
-use web_tools_core::{collapse_ws, jstr};
 
 const MAX_DOM_DEPTH: usize = 128;
 

@@ -1,14 +1,14 @@
 //! SearXNG-compatible JSON search provider plugin (`SEARXNG_URL` / `http://127.0.0.1:8888`).
 
+use elmee_web_tools_core::search::{clean_date, relax_overconstrained_query};
+use elmee_web_tools_core::traits::{BoxFuture, ProviderOutcome, ProviderRole, SearchProvider};
+use elmee_web_tools_core::types::{SearchOptions, SearchResult};
+use elmee_web_tools_core::{
+    check_http_status, collapse_ws, env_key, map_req_err, pace, read_text_capped,
+};
 use reqwest::Client;
 use serde::Deserialize;
 use std::time::Duration;
-use web_tools_core::search::{clean_date, relax_overconstrained_query};
-use web_tools_core::traits::{BoxFuture, ProviderOutcome, ProviderRole, SearchProvider};
-use web_tools_core::types::{SearchOptions, SearchResult};
-use web_tools_core::{
-    check_http_status, collapse_ws, env_key, map_req_err, pace, read_text_capped,
-};
 
 pub const DEFAULT_SEARXNG_URL: &str = "http://127.0.0.1:8888";
 

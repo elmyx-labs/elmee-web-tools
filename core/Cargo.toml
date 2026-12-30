@@ -1,10 +1,11 @@
 [package]
-name = "web-tools-core"
+name = "elmee-web-tools-core"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Provider-neutral microkernel for web-tools: traits, SSRF guard, cache, ranking, search/fetch engines"
+repository.workspace = true
+description = "Provider-neutral microkernel for elmee-web-tools: traits, SSRF guard, cache, ranking, and search/fetch engines"
 
 [dependencies]
 reqwest.workspace = true

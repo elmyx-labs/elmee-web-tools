@@ -31,9 +31,9 @@ dependencies = [
 
 [[package]]
 name = "async-compression"
-version = "0.4.56"
+version = "0.4.57"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "022ce9f20484ed9d4edb3cbaaac943594d0f7b655399bd3c263e2ee19f8012cf"
+checksum = "58e3bbe438e8211a5e23a8c2b89080a7cd774f0586bfd417683e303d70282afe"
 dependencies = [
  "compression-codecs",
  "compression-core",
@@ -142,9 +142,9 @@ dependencies = [
 
 [[package]]
 name = "compression-codecs"
-version = "0.4.51"
+version = "0.4.52"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8dde1fa129667fe35041b341a520283f2315fb3022d11fd5b36a38344f0e38d"
+checksum = "6ba363fec45cbd5944413bb1d1db2672c881e72b75a0a05961ed721a855bce97"
 dependencies = [
  "brotli",
  "compression-core",
@@ -288,17 +288,85 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7bd50d24b1b75aa817bb0339cb9f2e0e664bdfab1e160a69a0fda9145b77fab2"
 
 [[package]]
-name = "elmyx-web-tools"
+name = "elmee-web-tools"
 version = "0.1.0"
 dependencies = [
+ "elmee-web-tools-core",
+ "elmee-web-tools-fetch-adapters",
+ "elmee-web-tools-fetch-html",
+ "elmee-web-tools-search-apis",
+ "elmee-web-tools-search-public",
+ "elmee-web-tools-search-searxng",
  "serde_json",
  "tokio",
- "web-tools-core",
- "web-tools-fetch-adapters",
- "web-tools-fetch-html",
- "web-tools-search-apis",
- "web-tools-search-public",
- "web-tools-search-searxng",
+]
+
+[[package]]
+name = "elmee-web-tools-core"
+version = "0.1.0"
+dependencies = [
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "elmee-web-tools-fetch-adapters"
+version = "0.1.0"
+dependencies = [
+ "elmee-web-tools-core",
+ "html-escape",
+ "reqwest",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "elmee-web-tools-fetch-html"
+version = "0.1.0"
+dependencies = [
+ "elmee-web-tools-core",
+ "encoding_rs",
+ "htmd",
+ "scraper",
+ "serde_json",
+ "url",
+]
+
+[[package]]
+name = "elmee-web-tools-search-apis"
+version = "0.1.0"
+dependencies = [
+ "elmee-web-tools-core",
+ "reqwest",
+ "serde_json",
+]
+
+[[package]]
+name = "elmee-web-tools-search-public"
+version = "0.1.0"
+dependencies = [
+ "elmee-web-tools-core",
+ "html-escape",
+ "reqwest",
+ "roxmltree",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "elmee-web-tools-search-searxng"
+version = "0.1.0"
+dependencies = [
+ "elmee-web-tools-core",
+ "reqwest",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1242,9 +1310,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.157"
+version = "1.0.158"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+checksum = "32677bed4724cf5acfc0a6e253be59bdf934239bd35e0e5f7c67966db69bf39a"
 dependencies = [
  "itoa",
  "memchr",
@@ -1731,74 +1799,6 @@ checksum = "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "web-tools-core"
-version = "0.1.0"
-dependencies = [
- "reqwest",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "url",
-]
-
-[[package]]
-name = "web-tools-fetch-adapters"
-version = "0.1.0"
-dependencies = [
- "html-escape",
- "reqwest",
- "serde_json",
- "tokio",
- "url",
- "web-tools-core",
-]
-
-[[package]]
-name = "web-tools-fetch-html"
-version = "0.1.0"
-dependencies = [
- "encoding_rs",
- "htmd",
- "scraper",
- "serde_json",
- "url",
- "web-tools-core",
-]
-
-[[package]]
-name = "web-tools-search-apis"
-version = "0.1.0"
-dependencies = [
- "reqwest",
- "serde_json",
- "web-tools-core",
-]
-
-[[package]]
-name = "web-tools-search-public"
-version = "0.1.0"
-dependencies = [
- "html-escape",
- "reqwest",
- "roxmltree",
- "serde_json",
- "tokio",
- "url",
- "web-tools-core",
-]
-
-[[package]]
-name = "web-tools-search-searxng"
-version = "0.1.0"
-dependencies = [
- "reqwest",
- "serde",
- "serde_json",
- "web-tools-core",
 ]
 
 [[package]]

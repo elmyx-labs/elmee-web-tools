@@ -18,12 +18,12 @@ license = "Apache-2.0"
 repository = "https://github.com/elmyx-labs/elmee-web-tools"
 
 [workspace.dependencies]
-web-tools-core = { path = "core" }
-web-tools-search-searxng = { path = "plugins/search-searxng" }
-web-tools-search-public = { path = "plugins/search-public" }
-web-tools-search-apis = { path = "plugins/search-apis" }
-web-tools-fetch-html = { path = "plugins/fetch-html" }
-web-tools-fetch-adapters = { path = "plugins/fetch-adapters" }
+elmee-web-tools-core = { version = "0.1.0", path = "core" }
+elmee-web-tools-search-searxng = { version = "0.1.0", path = "plugins/search-searxng" }
+elmee-web-tools-search-public = { version = "0.1.0", path = "plugins/search-public" }
+elmee-web-tools-search-apis = { version = "0.1.0", path = "plugins/search-apis" }
+elmee-web-tools-fetch-html = { version = "0.1.0", path = "plugins/fetch-html" }
+elmee-web-tools-fetch-adapters = { version = "0.1.0", path = "plugins/fetch-adapters" }
 
 encoding_rs = "0.8"
 html-escape = "0.2"

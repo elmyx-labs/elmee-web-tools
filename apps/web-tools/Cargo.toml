@@ -1,11 +1,11 @@
 [package]
-name = "elmyx-web-tools"
+name = "elmee-web-tools"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Fast, agent-optimized web_search and web_fetch CLI tools for coding agents"
+description = "Fast, token-economical web_search and web_fetch CLIs for coding agents"
 readme = "../../README.md"
 keywords = ["agent", "web-search", "web-fetch", "markdown", "cli"]
 categories = ["command-line-utilities", "web-programming::http-client"]
@@ -21,9 +21,9 @@ path = "src/bin/web_fetch.rs"
 [dependencies]
 serde_json.workspace = true
 tokio.workspace = true
-web-tools-core.workspace = true
-web-tools-fetch-adapters.workspace = true
-web-tools-fetch-html.workspace = true
-web-tools-search-apis.workspace = true
-web-tools-search-public.workspace = true
-web-tools-search-searxng.workspace = true
+elmee-web-tools-core.workspace = true
+elmee-web-tools-fetch-adapters.workspace = true
+elmee-web-tools-fetch-html.workspace = true
+elmee-web-tools-search-apis.workspace = true
+elmee-web-tools-search-public.workspace = true
+elmee-web-tools-search-searxng.workspace = true

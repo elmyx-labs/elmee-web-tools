@@ -1,15 +1,15 @@
 //! Keyed official & AI-native search API providers plugin (6 mainstream backends):
 //! Serper, Brave, Kagi, Exa, Tavily, and Google Custom Search.
 
-use reqwest::Client;
-use serde_json::{Value, json};
-use std::time::Duration;
-use web_tools_core::traits::{BoxFuture, ProviderOutcome, ProviderRole, SearchProvider};
-use web_tools_core::types::{SearchCategory, SearchOptions, SearchResult, TimeRange};
-use web_tools_core::{
+use elmee_web_tools_core::traits::{BoxFuture, ProviderOutcome, ProviderRole, SearchProvider};
+use elmee_web_tools_core::types::{SearchCategory, SearchOptions, SearchResult, TimeRange};
+use elmee_web_tools_core::{
     check_http_status, env_key, jarr, jstr, ju64, map_req_err, pace, read_text_capped,
     sanitize_lang, url_query,
 };
+use reqwest::Client;
+use serde_json::{Value, json};
+use std::time::Duration;
 
 pub struct KeyedApisProvider;
 

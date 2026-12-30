@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `web-tools` are documented here.
+All notable changes to `elmee-web-tools` are documented here.
 
 ## [0.1.0] - 2026-12-30
 

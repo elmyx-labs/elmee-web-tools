@@ -1,9 +1,9 @@
-use elmyx_web_tools::build_search_router;
+use elmee_web_tools::build_search_router;
+use elmee_web_tools_core::build_http_client;
+use elmee_web_tools_core::search::{format_batch_search, format_search};
+use elmee_web_tools_core::types::{SearchCategory, SearchOptions, TimeRange};
 use std::process::ExitCode;
 use std::time::Duration;
-use web_tools_core::build_http_client;
-use web_tools_core::search::{format_batch_search, format_search};
-use web_tools_core::types::{SearchCategory, SearchOptions, TimeRange};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 

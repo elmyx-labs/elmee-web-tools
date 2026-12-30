@@ -1,10 +1,11 @@
 [package]
-name = "web-tools-fetch-adapters"
+name = "elmee-web-tools-fetch-adapters"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Structured fetch adapters (GitHub, StackExchange, arXiv HTML5, PDF) plugin for web-tools"
+repository.workspace = true
+description = "Structured fetch adapters (GitHub, StackExchange, arXiv HTML5, PDF) plugin for elmee-web-tools"
 
 [dependencies]
 html-escape.workspace = true
@@ -12,4 +13,4 @@ reqwest.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
 url.workspace = true
-web-tools-core.workspace = true
+elmee-web-tools-core.workspace = true

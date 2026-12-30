@@ -1,17 +1,17 @@
 //! Built-in zero-key official REST & RSS search APIs (9 engines, zero HTML scraping)
 //! plus stateless zero-quota intent routing (`site:*`, arXiv IDs, DOIs, `wiki `, `crate `, `mdn `).
 
+use elmee_web_tools_core::traits::{BoxFuture, ProviderOutcome, ProviderRole, SearchProvider};
+use elmee_web_tools_core::types::{SearchCategory, SearchOptions, SearchResult, TimeRange};
+use elmee_web_tools_core::{
+    check_http_status, collapse_ws, env_key, jarr, ji64, jstr, ju64, map_req_err, read_text_capped,
+    sanitize_lang, url_query,
+};
 use reqwest::Client;
 use serde_json::Value;
 use std::time::{Duration, Instant};
 use tokio::task::JoinSet;
 use url::Url;
-use web_tools_core::traits::{BoxFuture, ProviderOutcome, ProviderRole, SearchProvider};
-use web_tools_core::types::{SearchCategory, SearchOptions, SearchResult, TimeRange};
-use web_tools_core::{
-    check_http_status, collapse_ws, env_key, jarr, ji64, jstr, ju64, map_req_err, read_text_capped,
-    sanitize_lang, url_query,
-};
 
 pub struct PublicApisProvider;
 

@@ -1,12 +1,13 @@
 [package]
-name = "web-tools-search-apis"
+name = "elmee-web-tools-search-apis"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Keyed official & AI-native search API providers plugin for web-tools"
+repository.workspace = true
+description = "Keyed official and AI-native search API providers plugin for elmee-web-tools"
 
 [dependencies]
 reqwest.workspace = true
 serde_json.workspace = true
-web-tools-core.workspace = true
+elmee-web-tools-core.workspace = true

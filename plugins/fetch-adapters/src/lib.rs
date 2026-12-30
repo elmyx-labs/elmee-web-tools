@@ -1,6 +1,13 @@
 //! Structured fetch adapters (GitHub Issues/PRs/RepoTree, StackExchange Q&A, arXiv HTML5)
-//! and PDF text extraction (`pdftotext`). Depends ONLY on `web-tools-core` (receives `HtmlConverter` via DI).
+//! and PDF text extraction (`pdftotext`). Depends ONLY on `elmee-web-tools-core` (receives `HtmlConverter` via DI).
 
+use elmee_web_tools_core::markdown::normalize_markdown;
+use elmee_web_tools_core::rank::truncate_chars;
+use elmee_web_tools_core::traits::{BoxFuture, FetchAdapter, HtmlConverter, PdfExtractor};
+use elmee_web_tools_core::types::FetchedDoc;
+use elmee_web_tools_core::{
+    env_key, jarr, ji64, jstr, ju64, read_body_capped, send_with_safe_redirects,
+};
 use reqwest::Client;
 use reqwest::header::{ACCEPT, AUTHORIZATION, CONTENT_TYPE};
 use serde_json::Value;
@@ -9,11 +16,6 @@ use std::process::{Command, Stdio};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use url::Url;
-use web_tools_core::markdown::normalize_markdown;
-use web_tools_core::rank::truncate_chars;
-use web_tools_core::traits::{BoxFuture, FetchAdapter, HtmlConverter, PdfExtractor};
-use web_tools_core::types::FetchedDoc;
-use web_tools_core::{env_key, jarr, ji64, jstr, ju64, read_body_capped, send_with_safe_redirects};
 
 const MAX_API_JSON_BYTES: usize = 2 * 1024 * 1024;
 const MAX_BODY_BYTES: usize = 5 * 1024 * 1024;

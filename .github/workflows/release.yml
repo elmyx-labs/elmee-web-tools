@@ -15,7 +15,7 @@ jobs:
       - name: Tag matches Cargo and npm versions
         shell: bash
         run: |
-          cargo_version=$(cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "elmyx-web-tools") | .version')
+          cargo_version=$(cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "elmee-web-tools") | .version')
           npm_version=$(jq -r '.version' package.json)
           test "v${cargo_version}" = "$GITHUB_REF_NAME"
           test "v${npm_version}" = "$GITHUB_REF_NAME"
@@ -145,6 +145,4 @@ jobs:
             echo "CARGO_REGISTRY_TOKEN secret is not configured; skipping crates.io publish."
             exit 0
           fi
-          for crate in web-tools-core web-tools-search-searxng web-tools-search-public web-tools-search-apis web-tools-fetch-html web-tools-fetch-adapters elmyx-web-tools; do
-            cargo publish -p "$crate" --locked
-          done
+          cargo publish --workspace --locked
