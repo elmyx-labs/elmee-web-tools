@@ -1,0 +1,32 @@
+{
+  "name": "@elmyx-labs/elmee-web-tools",
+  "version": "0.1.0",
+  "description": "Fast, agent-optimized native Rust web_search and web_fetch CLIs for coding agents.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/elmyx-labs/elmee-web-tools",
+  "repository": "github:elmyx-labs/elmee-web-tools",
+  "keywords": ["agent", "web-search", "web-fetch", "markdown", "searxng", "cli", "rust"],
+  "os": ["darwin", "linux"],
+  "cpu": ["arm64", "x64"],
+  "bin": {
+    "web_search": "npm/web_search.js",
+    "web_fetch": "npm/web_fetch.js"
+  },
+  "files": [
+    "npm/web_search.js",
+    "npm/web_fetch.js",
+    "skills/web-tools/*",
+    "docker/*",
+    "LICENSE",
+    "README.md"
+  ],
+  "optionalDependencies": {
+    "@elmyx-labs/elmee-web-tools-darwin-arm64": "0.1.0",
+    "@elmyx-labs/elmee-web-tools-darwin-x64": "0.1.0",
+    "@elmyx-labs/elmee-web-tools-linux-arm64": "0.1.0",
+    "@elmyx-labs/elmee-web-tools-linux-x64": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

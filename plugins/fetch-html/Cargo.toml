@@ -1,0 +1,15 @@
+[package]
+name = "web-tools-fetch-html"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Forgiving HTML-to-Markdown converter plugin for web-tools"
+
+[dependencies]
+encoding_rs.workspace = true
+htmd.workspace = true
+scraper.workspace = true
+serde_json.workspace = true
+url.workspace = true
+web-tools-core.workspace = true

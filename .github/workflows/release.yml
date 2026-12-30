@@ -1,0 +1,150 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Tag matches Cargo and npm versions
+        shell: bash
+        run: |
+          cargo_version=$(cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "elmyx-web-tools") | .version')
+          npm_version=$(jq -r '.version' package.json)
+          test "v${cargo_version}" = "$GITHUB_REF_NAME"
+          test "v${npm_version}" = "$GITHUB_REF_NAME"
+
+  build:
+    needs: verify-tag
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-musl
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+          - os: macos-15
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - if: ${{ contains(matrix.target, 'musl') }}
+        run: sudo apt-get update && sudo apt-get install --yes musl-tools
+      - run: cargo test --workspace --all-targets --locked -- --test-threads=1
+      - run: cargo build --release --workspace --locked --target ${{ matrix.target }}
+      - name: Smoke and package
+        shell: bash
+        run: |
+          dir="target/${{ matrix.target }}/release"
+          version=${GITHUB_REF_NAME#v}
+          test "$("$dir/web_search" --version)" = "web_search ${version}"
+          test "$("$dir/web_fetch" --version)" = "web_fetch ${version}"
+          archive="elmee-web-tools-${{ matrix.target }}.tar.gz"
+          tar -czf "$archive" -C "$dir" web_search web_fetch
+          shasum -a 256 "$archive" > "$archive.sha256"
+          shasum -a 256 -c "$archive.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: elmee-web-tools-${{ matrix.target }}
+          path: |
+            elmee-web-tools-*.tar.gz
+            elmee-web-tools-*.sha256
+          if-no-files-found: error
+
+  attest:
+    if: ${{ !github.event.repository.private }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: actions/attest-build-provenance@96b4a1ef7235a096b17240c259729fdd70c83d45 # v2
+        with:
+          subject-path: dist/*.tar.gz
+
+  publish:
+    needs: [build, attest]
+    if: ${{ always() && needs.build.result == 'success' && (needs.attest.result == 'success' || needs.attest.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Verify and bundle checksums
+        working-directory: dist
+        run: |
+          shasum -a 256 -c *.sha256
+          sha256sum elmee-web-tools-*.tar.gz > SHA256SUMS
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          generate_release_notes: true
+          files: dist/*
+
+  npm:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: ./npm/platform-packages.sh dist packages
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "NPM_TOKEN secret is not configured; skipping npm publish."
+            exit 0
+          fi
+          for package in packages/*/; do npm publish --provenance "$package"; done
+          npm publish --provenance
+
+  crates:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: rustup toolchain install stable --profile minimal
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "${CARGO_REGISTRY_TOKEN:-}" ]; then
+            echo "CARGO_REGISTRY_TOKEN secret is not configured; skipping crates.io publish."
+            exit 0
+          fi
+          for crate in web-tools-core web-tools-search-searxng web-tools-search-public web-tools-search-apis web-tools-fetch-html web-tools-fetch-adapters elmyx-web-tools; do
+            cargo publish -p "$crate" --locked
+          done

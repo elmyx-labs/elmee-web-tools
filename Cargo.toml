@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = [
+    "core",
+    "plugins/search-searxng",
+    "plugins/search-public",
+    "plugins/search-apis",
+    "plugins/fetch-html",
+    "plugins/fetch-adapters",
+    "apps/web-tools",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/elmyx-labs/elmee-web-tools"
+
+[workspace.dependencies]
+web-tools-core = { path = "core" }
+web-tools-search-searxng = { path = "plugins/search-searxng" }
+web-tools-search-public = { path = "plugins/search-public" }
+web-tools-search-apis = { path = "plugins/search-apis" }
+web-tools-fetch-html = { path = "plugins/fetch-html" }
+web-tools-fetch-adapters = { path = "plugins/fetch-adapters" }
+
+encoding_rs = "0.8"
+html-escape = "0.2"
+htmd = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "gzip", "brotli", "deflate", "http2", "json"] }
+roxmltree = "0.21"
+scraper = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+url = "2"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
