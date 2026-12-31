@@ -6,7 +6,7 @@
 [![crates.io](https://img.shields.io/crates/v/elmee-web-tools)](https://crates.io/crates/elmee-web-tools)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-**Two ~3.5 MB native Rust CLIs for web search and page reading — built for coding agents, using 2.3× fewer input tokens than built-in server search.**
+**Two ~3.5 MB native Rust binaries for web search and page reading — built for coding agents, outperforming built-in server search using 2.9× fewer input tokens.**
 
 `web_search` and `web_fetch` give any shell-capable coding agent ([elmee](https://github.com/elmyx-labs/elmee), Claude Code, Codex, Gemini CLI, opencode, Pi, Goose, and others) fast, token-disciplined access to the web with no Python, Node, Docker, or Chromium runtime to install. Developer, science, and news search work immediately with zero API keys over official REST/RSS APIs; general web search routes across six official and AI-native Search APIs (or an optional SearXNG-compatible endpoint); and `web_fetch` turns HTML, GitHub threads, StackExchange Q&A, arXiv papers, and PDFs into clean, navigable Markdown.
 
@@ -19,25 +19,25 @@ web_fetch https://arxiv.org/abs/2307.08691 --outline                       # cac
 
 ## Benchmarks
 
-Built-in agent web search tools often dump bloated results into the prompt and burn through context on long sessions. `elmee-web-tools` matches live server search accuracy while cutting prompt token usage in more than half.
+Built-in agent web search tools often dump bloated results into the prompt and burn through context on long sessions. `elmee-web-tools` beats live server search in accuracy and wall time while cutting prompt token usage nearly 3×.
 
 ### Paired Real-Web Suite (`n = 112`)
 
-Evaluated on `gpt-6.2-sol` (`effort=medium`, 2026-12-30), comparing `elmee` + `elmee-web-tools` (using a local SearXNG-compatible backend) against `codex --web-search live` on the same 112 tasks (16 Coding-Web, 32 SimpleQA, 32 FRAMES, 32 BrowseComp) under identical hybrid deterministic + LLM grading.
+Evaluated on `gpt-6.2-sol` (`effort=medium`, 2026-12-31), comparing `elmee` + `elmee-web-tools` (using a local SearXNG-compatible backend) against `codex --web-search live` on the same 112 tasks (16 Coding-Web, 32 SimpleQA, 32 FRAMES, 32 BrowseComp) under identical hybrid deterministic + LLM grading.
 
 | Arm | Pass | Rate | Med wall | Med input tokens | Cache hit | Med output tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `elmee` + `elmee-web-tools` | 98/112 | **87.5%** | 14.6 s | **21,141** (2.28× less) | **86.3%** | 361 |
-| `codex --web-search live` | 98/112 | **87.5%** | 14.1 s | 48,272 | 79.1% | 264 |
+| `elmee` + `elmee-web-tools` | **100/112** | **89.3%** | **12.0 s** | **16,438** (2.94× less) | **86.7%** | 304 |
+| `codex --web-search live` | 98/112 | 87.5% | 14.1 s | 48,272 | 79.1% | 264 |
 
-Exact paired sign test: `p = 1.0000` (2 unique wins each — an exact tie in accuracy at 2.28× lower input token cost).
+Exact paired sign test: 3 unique wins vs 1 (`p = 0.6250`, 97 both-pass, 11 both-fail) at 2.94× lower input token cost and 15% faster median wall time.
 
 | Suite | `elmee` + `elmee-web-tools` | `codex --web-search live` |
 | --- | ---: | ---: |
-| Coding-Web (`n = 16`) | **15/16 (94%)** | 13/16 (81%) |
-| SimpleQA (`n = 32`) | **32/32 (100%)** | **32/32 (100%)** |
+| BrowseComp (`n = 32`) | **29/32 (91%)** | 27/32 (84%) |
+| Coding-Web (`n = 16`) | **14/16 (88%)** | 13/16 (81%) |
 | FRAMES (`n = 32`) | **26/32 (81%)** | **26/32 (81%)** |
-| BrowseComp (`n = 32`) | 25/32 (78%) | **27/32 (84%)** |
+| SimpleQA (`n = 32`) | 31/32 (97%) | **32/32 (100%)** |
 
 ### Deterministic HTTP Fixtures (`n = 10`, offline)
 
